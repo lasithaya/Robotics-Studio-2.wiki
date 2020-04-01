@@ -8,7 +8,6 @@ create a new `example4_blue_filter.py` file in `\node`s folder and modify the pr
 def process_image(msg):
     try:
        # convert sensor_msgs/Image to OpenCV Image
-        bridge = CvBridge()
         orig = bridge.imgmsg_to_cv2(msg, "bgr8")
         filtered=blue_filter(orig)
     except Exception as err:
