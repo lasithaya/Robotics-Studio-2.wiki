@@ -54,9 +54,9 @@ The first node will read in an image from a file and publish it as a ROS [Image]
  1. Build the package and run the image publisher:
 
     ```bash
-    catkin build
+    catkin_make
     roscore
-    rosrun my_pump image_pump.py
+    rosrun my_cv_tutorial example1_image_publisher.py
     ```
 
     * You should see the "node started" message
