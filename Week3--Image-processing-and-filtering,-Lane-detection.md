@@ -18,9 +18,10 @@ We are going to create a ROS python package for this tutorial. Inside the `YOUR_
     * `cv_bridge` also automatically brings in dependencies on the relevant OpenCV modules
 
 Create a python module for this package:
-    ```
+
+```
     cd detect_pump
     mkdir nodes
-    ```
+```
     
 
