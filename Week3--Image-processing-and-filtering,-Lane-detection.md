@@ -13,3 +13,6 @@ We are going to create a ROS python package for this tutorial. Inside the `YOUR_
 
 `catkin_create_pkg my_cv_tutorial sensor_msgs cv_bridge rospy std_msgs`
 
+* all ROS packages depend on `rospy`
+    * we'll use `cv_bridge` to convert between ROS's standard Image message and OpenCV's Image object
+    * `cv_bridge` also automatically brings in dependencies on the relevant OpenCV modules
