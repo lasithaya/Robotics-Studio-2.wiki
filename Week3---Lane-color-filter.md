@@ -46,7 +46,7 @@ from cv_bridge import CvBridge
 import cv2
 import numpy as np
 
-
+bridge = CvBridge()
 
 def start_node():
     rospy.init_node('image_subcriber')
@@ -56,8 +56,7 @@ def start_node():
     
 def process_image(msg):
     try:
-       # convert sensor_msgs/Image to OpenCV Image
-        bridge = CvBridge()
+       # convert sensor_msgs/Image to OpenCV Image       
         orig = bridge.imgmsg_to_cv2(msg, "bgr8")
         filtered=blue_filter(orig)
     except Exception as err:
