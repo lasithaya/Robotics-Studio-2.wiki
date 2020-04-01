@@ -15,4 +15,8 @@ def process_image(msg):
     # show results
     showImage(hsv)
 ```
-The code `hsv = cv2.cvtColor(orig, cv2.COLOR_BGR2HSV)` convert the RGB image into HSV space
+The code `hsv = cv2.cvtColor(orig, cv2.COLOR_BGR2HSV)` convert the RGB image into HSV space.
+
+Run this node and observe the HSV image of the original color image. Notice both lane lines are now roughly the same magenta color.
+
+
