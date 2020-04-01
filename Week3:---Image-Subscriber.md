@@ -1,7 +1,7 @@
 ### Create the Detect_Pump Image-Processing Node
 The next node will subscribe to the `image` topic and execute a series of processing steps to identify the pump's orientation relative to the horizontal image axis.
 
- 1. As before, create a basic ROS python node (`detect_pump.py`) and set its executable permissions:
+ 1. As before, create a basic ROS python node (`example2_image_subcriber.py`) and set its executable permissions:
 
     ```python
     #!/usr/bin/env python
@@ -20,7 +20,7 @@ The next node will subscribe to the `image` topic and execute a series of proces
     ```
 
     ```bash
-    chmod u+x nodes/detect_pump.py
+    chmod u+x nodes/example2_image_subcriber.py
     ```
 
     * Note that we don't have to edit `CMakeLists` to create new build rules for each script, since python does not need to be compiled.
@@ -59,8 +59,8 @@ The next node will subscribe to the `image` topic and execute a series of proces
     1. Run the new node and verify that it is subscribing to the topic as expected:
 
        ```bash
-       rosrun detect_pump detect_pump.py
-       rosnode info /detect_pump
+       rosrun my_cv_tutorial example2_image_subcriber.py
+       rosnode info /image_subcriber
        rqt_graph
        ```
 
@@ -94,22 +94,18 @@ The next node will subscribe to the `image` topic and execute a series of proces
        1. Add a display helper function above the `process_image` callback:
 
           ```python
-          def showImage(img):
+          def show_image(img):
               cv2.imshow('image', img)
               cv2.waitKey(1)
           ```
 
-       1. Copy the received image to a new "drawImg" variable:
-
-          ```python
-          drawImg = orig
-          ```
+      
 
        1. **Below** the `except` block (outside its scope; at `process_image` scope, display the `drawImg` variable:
 
           ```python
           # show results
-          showImage(drawImg)
+          show_image(orig)
           ```
 
     1. Run the node and see the received image displayed.
