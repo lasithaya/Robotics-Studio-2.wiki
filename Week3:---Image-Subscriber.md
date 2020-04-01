@@ -1,5 +1,5 @@
 ### Create Image subscriber and  Image-Processing Node
-The next node will subscribe to the `image` topic and execute a series of processing steps to identify the pump's orientation relative to the horizontal image axis.
+The next node will subscribe to the `image` topic and display it in a window using OpenCV library functions
 
  1. As before, create a basic ROS python node (`example2_image_subcriber.py`) and set its executable permissions:
 
