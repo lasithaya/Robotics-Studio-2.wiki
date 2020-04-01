@@ -95,5 +95,50 @@ The first node will read in an image from a file and publish it as a ROS [Image]
        * You should see the image displayed
        * Comment out the `imshow`/`waitKey` lines, as we won't need those any more
        * Note that you don't need to run `catkin build` after editing the python file, since no compile step is needed.
+1. Convert the image from OpenCV Image object to ROS Image message:
+
+    1. Import the `CvBridge` and `Image` (ROS message) modules:
+
+       ```python
+       from cv_bridge import CvBridge
+       from sensor_msgs.msg import Image
+       ```
+
+    1. Add a call to the CvBridge [cv2_to_imgmsg](https://docs.ros.org/api/cv_bridge/html/python/) method:
+
+       ```python
+       bridge = CvBridge()
+       imgMsg = bridge.cv2_to_imgmsg(img, "bgr8")
+       ```
+
+1. Create a ROS publisher to continually publish the Image message on the `image` topic.  Use a loop with a 1 Hz throttle to publish the message.
+
+    ```python
+    pub = rospy.Publisher('image', Image, queue_size=10)
+    while not rospy.is_shutdown():
+        pub.publish(imgMsg)
+        rospy.Rate(1.0).sleep()  # 1 Hz
+    ```
+
+1. Run the node and inspect the newly-published image message
+    1. Run the node (as before):
+
+       ```bash
+       rosrun detect_pump image_pub.py ~/industrial_training/exercises/5.4/pump.jpg
+       ```
+
+    1. Inspect the message topic using command-line tools:
+
+       ```bash
+       rostopic list
+       rostopic hz /image
+       rosnode info /image_pub
+       ```
+
+    1. Inspect the published image using the standalone [image_view](http://wiki.ros.org/image_view#image_view.2BAC8-diamondback.image_view) node
+
+       ```bash
+       rosrun image_view image_view
+       ```
     
 
