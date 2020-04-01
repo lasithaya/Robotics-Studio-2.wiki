@@ -19,4 +19,4 @@ The code `hsv = cv2.cvtColor(orig, cv2.COLOR_BGR2HSV)` convert the RGB image int
 
 Run this node and observe the HSV image of the original color image. Notice both lane lines are now roughly the same magenta color.
 
-
+![](https://miro.medium.com/max/320/1*oYcnlsHbpfwczWPgkwFKsw.png)
