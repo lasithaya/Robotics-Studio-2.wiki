@@ -9,7 +9,7 @@ The following packages are required to be installed to complete this tutorial. I
 `sudo apt-get install ros-kinetic-image-view`
 
 ### 2. Create a  ROS Package
-We are going to create a ROS python package for this tutorial. Inside the 'YOUR_CATKIN_WS/src' create the following package with associated dependencies.
+We are going to create a ROS python package for this tutorial. Inside the `YOUR_CATKIN_WS/src` create the following package with associated dependencies.
 
 `catkin_create_pkg my_cv_tutorial sensor_msgs cv_bridge rospy std_msgs`
 
