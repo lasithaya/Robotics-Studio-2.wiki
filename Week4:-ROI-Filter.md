@@ -1,0 +1,1 @@
+If you look at the images captured by the Duckibot camera the lane lines are at the lower half of the image. We don't need to process the top half of the image to detect lanes. In this tutorial, we will create a Region of Interest (ROI) filter that crop the top half of the image so we can focus on the bottom half of the image. 
