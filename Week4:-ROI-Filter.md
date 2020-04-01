@@ -2,7 +2,7 @@ If you look at the images captured by the Duckibot camera the lane lines are at 
 
 Create `example6_ROI_filter.py` file in `\nodes` and add the `region_of_interest` function as follows
 
-```pyhton
+```python
 def region_of_interest(edges):
     height, width = edges.shape
     mask = np.zeros_like(edges)
