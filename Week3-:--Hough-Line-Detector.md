@@ -56,7 +56,7 @@ from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
 import numpy as np
-
+bridge = CvBridge()
 
 
 def start_node():
@@ -68,7 +68,7 @@ def start_node():
 def process_image(msg):
     try:
        # convert sensor_msgs/Image to OpenCV Image
-        bridge = CvBridge()
+        
         orig = bridge.imgmsg_to_cv2(msg, "bgr8")
         edge_filtered = detect_edges(orig)
         roi_filtered = region_of_interest(edge_filtered)
