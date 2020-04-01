@@ -159,7 +159,7 @@ def start_node(filename):
     pub = rospy.Publisher('image', Image, queue_size=10)
     while not rospy.is_shutdown():
         pub.publish(imgMsg)
-        rospy.Rate(30.0).sleep()  # 1 Hz
+        rospy.Rate(1.0).sleep()  # 1 Hz
 
 if __name__ == '__main__':
     try:
