@@ -20,5 +20,9 @@ def region_of_interest(edges):
     return cropped_edges
 ```
 
-This function first creates an all-zero image and then fills the pixels on the bottom half of the image with  255. This image mask is then applied to the original edge filtered image by bitwise and operation to filter-out the bottom half of the image
+This function first creates an all-zero image and then fills the pixels on the bottom half of the image with  255. This image mask is then applied to the original edge-filtered image by `bitwise_and` operation to filter-out the bottom half of the image.
+
+Run the node and you will see an image similar to the following image.
+
+![](https://miro.medium.com/max/320/1*w4gv5_H581ayXxVoQHR6Wg.png)
 
