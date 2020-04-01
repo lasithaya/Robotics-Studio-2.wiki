@@ -28,7 +28,7 @@ from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
 
- bridge = CvBridge()
+bridge = CvBridge()
 
 def start_node():
     rospy.init_node('image_subcriber')
