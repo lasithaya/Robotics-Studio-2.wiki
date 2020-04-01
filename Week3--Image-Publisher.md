@@ -90,7 +90,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     1. Run the node, with the specified image file:
 
        ```bash
-       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpg
+       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpeg
        ```
        * You should see the image displayed
        * Comment out the `imshow`/`waitKey` lines, as we won't need those any more
@@ -141,4 +141,41 @@ The first node will read in an image from a file and publish it as a ROS [Image]
        rosrun image_view image_view image:=/image
        ```
     
+###Complete code
+```python
+#!/usr/bin/env python
+import rospy
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+import cv2
 
+
+
+def start_node():
+    rospy.init_node('image_subcriber')
+    rospy.loginfo('image_subcriber node started')
+    rospy.Subscriber("image", Image, process_image)
+    rospy.spin()
+    
+def process_image(msg):
+    try:
+       # convert sensor_msgs/Image to OpenCV Image
+        bridge = CvBridge()
+        orig = bridge.imgmsg_to_cv2(msg, "bgr8")
+        
+    except Exception as err:
+        print err
+    # show results
+    show_image(orig)
+        
+        
+def show_image(img):
+    cv2.imshow('image', img)
+    cv2.waitKey(1)
+
+if __name__ == '__main__':
+    try:
+        start_node()
+    except rospy.ROSInterruptException:
+        pass
+````
