@@ -2,7 +2,7 @@
 
 Now let's filter out the lane line based on its color from the converted HSV image.
 
-create a new `example4_blue_filter.py` file in `\node`s folder and modify the process_image function to the following and create a new `blue_filter' function to process the image
+create a new `example4_blue_filter.py` file in `\node`s folder and modify the process_image function to the following and create a new `blue_filter` function to process the image
 
 ```python
 def process_image(msg):
