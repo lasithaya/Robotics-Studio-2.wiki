@@ -141,7 +141,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
        rosrun image_view image_view image:=/image
        ```
     
-###Complete code
+### Complete code
 ```python
 #!/usr/bin/env python
 import rospy
