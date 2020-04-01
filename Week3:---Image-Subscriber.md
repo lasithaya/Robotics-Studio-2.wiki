@@ -67,17 +67,17 @@ The next node will subscribe to the `image` topic and display it in a window usi
  1. Convert the incoming `Image` message to an OpenCV `Image` object and display it
  As before, we'll use the `CvBridge` module to do the conversion.
 
-    1. Import the `CvBridge` modules:
+    1. Import the `CvBridge` modules and create  `CvBridge` object
 
        ```python
        from cv_bridge import CvBridge
+       bridge = CvBridge()
        ```
 
     1. In the `process_image` callback, add a call to the CvBridge [imgmsg_to_cv2](https://docs.ros.org/api/cv_bridge/html/python/) method:
 
        ```python
        # convert sensor_msgs/Image to OpenCV Image
-       bridge = CvBridge()
        orig = bridge.imgmsg_to_cv2(msg, "bgr8")
        ```
        * This code (and all other image-processing code) should go inside the `try` block, to ensure that processing errors don't crash the node.
