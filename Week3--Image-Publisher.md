@@ -23,7 +23,7 @@ Create a python module for this package:
 cd my_cv_tutorial
 mkdir nodes
 ```
-### Create an Image Publisher
+### 3.Create an Image Publisher
 The first node will read in an image from a file and publish it as a ROS [Image](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html) message on the `image` topic.
 
  * Note: ROS already contains an `image_publisher` package/node that performs this function, but we will duplicate it here to learn about ROS Publishers in Python.
