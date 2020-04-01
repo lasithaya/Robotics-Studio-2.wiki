@@ -20,7 +20,7 @@ We are going to create a ROS python package for this tutorial. Inside the `YOUR_
 Create a python module for this package:
 
 ```bash
-cd detect_pump
+cd my_cv_tutorial
 mkdir nodes
 ```
 ### Create an Image Publisher
@@ -28,7 +28,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
 
  * Note: ROS already contains an `image_publisher` package/node that performs this function, but we will duplicate it here to learn about ROS Publishers in Python.
 
-1. Create a new python script for our image-publisher node (`nodes/image_pub.py`).  Fill in the following template for a skeleton ROS python node:
+1. Create a new python script for our image-publisher node (`nodes/example1_image_publisher.py`).  Fill in the following template for a skeleton ROS python node:
 
     ```python
     #!/usr/bin/env python
@@ -48,7 +48,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
  1. Allow execution of the new script file:
 
     ```bash
-    chmod u+x nodes/image_pub.py
+    chmod u+x nodes/example1_image_publisher.py
     ```
 
  1. Build the package and run the image publisher:
@@ -56,7 +56,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     ```bash
     catkin build
     roscore
-    rosrun detect_pump image_pump.py
+    rosrun my_pump image_pump.py
     ```
 
     * You should see the "node started" message
@@ -90,7 +90,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     1. Run the node, with the specified image file:
 
        ```bash
-       rosrun detect_pump image_pub.py ~/industrial_training/exercises/5.4/pump.jpg
+       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpg
        ```
        * You should see the image displayed
        * Comment out the `imshow`/`waitKey` lines, as we won't need those any more
@@ -124,7 +124,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     1. Run the node (as before):
 
        ```bash
-       rosrun detect_pump image_pub.py ~/industrial_training/exercises/5.4/pump.jpg
+       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpg
        ```
 
     1. Inspect the message topic using command-line tools:
@@ -138,7 +138,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     1. Inspect the published image using the standalone [image_view](http://wiki.ros.org/image_view#image_view.2BAC8-diamondback.image_view) node
 
        ```bash
-       rosrun image_view image_view
+       rosrun image_view image_view image:=/image
        ```
     
 
