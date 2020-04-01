@@ -145,34 +145,25 @@ The first node will read in an image from a file and publish it as a ROS [Image]
 ```python
 #!/usr/bin/env python
 import rospy
-from sensor_msgs.msg import Image
-from cv_bridge import CvBridge
+import sys
 import cv2
+from cv_bridge import CvBridge
+from sensor_msgs.msg import Image
 bridge = CvBridge()
 
-
-def start_node():
-    rospy.init_node('image_subcriber')
-    rospy.loginfo('image_subcriber node started')
-    rospy.Subscriber("image", Image, process_image)
-    rospy.spin()
-    
-def process_image(msg):
-    try:
-       # convert sensor_msgs/Image to OpenCV Image        
-        orig = bridge.imgmsg_to_cv2(msg, "bgr8")        
-    except Exception as err:
-        print err
-    # show results
-    show_image(orig)
-      
-def show_image(img):
-    cv2.imshow('image', img)
-    cv2.waitKey(1)
+def start_node(filename):
+    rospy.init_node('image_pub')
+    rospy.loginfo('image_pub node started')
+    img = cv2.imread(filename)    
+    imgMsg = bridge.cv2_to_imgmsg(img, "bgr8")
+    pub = rospy.Publisher('image', Image, queue_size=10)
+    while not rospy.is_shutdown():
+        pub.publish(imgMsg)
+        rospy.Rate(30.0).sleep()  # 1 Hz
 
 if __name__ == '__main__':
     try:
-        start_node()
+        start_node( rospy.myargv(argv=sys.argv)[1] )
     except rospy.ROSInterruptException:
         pass
 ````
