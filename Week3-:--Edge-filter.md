@@ -17,4 +17,4 @@ def detect_edges(frame):
     return edges
 ```
 
- The code section `edges = cv2.Canny(mask, 200, 400)` detect the edges using the canny edge filter
+ The code section `edges = cv2.Canny(mask, 200, 400)` detect the edges using the canny edge filter. More information can be found here [Canny Edge Filter](https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_canny/py_canny.html)
