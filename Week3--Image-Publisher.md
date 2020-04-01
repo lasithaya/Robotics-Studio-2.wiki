@@ -124,7 +124,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     1. Run the node (as before):
 
        ```bash
-       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpg
+       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpeg
        ```
 
     1. Inspect the message topic using command-line tools:
