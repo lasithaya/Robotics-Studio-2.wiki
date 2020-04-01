@@ -4,25 +4,6 @@ Let's subscribe to the `/image` topic and apply HSV(Hue/Saturation/Value)  filte
 create a new `example3_hsv_filter.py` file in `\nodes` folder and modify the `process_image` function to following
 
 ```python
-def process_image(msg):
-    try:
-       # convert sensor_msgs/Image to OpenCV Image
-        bridge = CvBridge()
-        orig = bridge.imgmsg_to_cv2(msg, "bgr8")
-        hsv = cv2.cvtColor(orig, cv2.COLOR_BGR2HSV)
-    except Exception as err:
-        print err
-    # show results
-    showImage(hsv)
-```
-The code `hsv = cv2.cvtColor(orig, cv2.COLOR_BGR2HSV)` convert the RGB image into HSV space.
-
-Run this node and observe the HSV image of the original color image. Notice both lane lines are now roughly the same magenta color.
-
-![](https://miro.medium.com/max/320/1*oYcnlsHbpfwczWPgkwFKsw.png)
-
-### Complete code
-```python
 #!/usr/bin/env python
 import rospy
 from sensor_msgs.msg import Image
@@ -46,10 +27,10 @@ def process_image(msg):
     except Exception as err:
         print err
     # show results
-    showImage(hsv)
+    show_image(hsv)
         
         
-def showImage(img):
+def show_image(img):
     cv2.imshow('image', img)
     cv2.waitKey(1)
 
