@@ -24,3 +24,14 @@ def blue_filter(img):
     return mask
 ```
 
+Here we are using BGR to HSV transformation, not RBG to HSV. This is because OpenCV, for some legacy reasons, reads images into BGR (Blue/Green/Red) color space by default, instead of the more commonly used RGB (Red/Green/Blue) color space. They are essentially equivalent color spaces, just order of the colors swapped.
+
+From the HSV image now we can filter out blue-colored areas. We can specify a range for Blue color in HSV space. 
+In Hue color space, the blue color is in about 120–300 degrees range, on a 0–360 degrees scale. 
+
+![](https://miro.medium.com/max/360/1*j6ijyV8txxRl7lS9fvj6mw.png)
+
+OpenCV uses a range of 0–180, instead of 0–360, so the blue range we need to specify in OpenCV is 60–150 (instead of 120–300). These are the first parameters of the lower and upper bound arrays. The second (Saturation) and third parameters (Value) are needed to find experimentally. The 40–255 ranges work reasonably well for both Saturation and Value in this case.
+
+Run this node and it will display a filtered image.
+![](https://miro.medium.com/max/320/1*qwTowxuvUbYQXyOZgQVjRw.png)
