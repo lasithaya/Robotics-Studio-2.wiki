@@ -109,7 +109,9 @@ The next node will subscribe to the `image` topic and execute a series of proces
           ```
 
     1. Run the node and see the received image displayed.
-    1. Complete code
+    
+
+### Complete code
 ```python
 #!/usr/bin/env python
 import rospy
