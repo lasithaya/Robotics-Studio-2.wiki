@@ -67,8 +67,7 @@ def start_node():
     
 def process_image(msg):
     try:
-       # convert sensor_msgs/Image to OpenCV Image
-        
+       # convert sensor_msgs/Image to OpenCV Image        
         orig = bridge.imgmsg_to_cv2(msg, "bgr8")
         edge_filtered = detect_edges(orig)
         roi_filtered = region_of_interest(edge_filtered)
@@ -136,9 +135,7 @@ def display_lines(frame, lines, line_color=(0, 255, 0), line_width=2):
     line_image = cv2.addWeighted(frame, 0.8, line_image, 1, 1)
     return line_image
 
-
-
-        
+       
         
 def show_image(img):
     cv2.imshow('ROI Filter', img)
