@@ -97,17 +97,17 @@ The first node will read in an image from a file and publish it as a ROS [Image]
        * Note that you don't need to run `catkin build` after editing the python file, since no compile step is needed.
 1. Convert the image from OpenCV Image object to ROS Image message:
 
-    1. Import the `CvBridge` and `Image` (ROS message) modules:
+    1. Import the `CvBridge` and `Image` (ROS message) modules and create `CvBridge` object :
 
        ```python
        from cv_bridge import CvBridge
        from sensor_msgs.msg import Image
+       bridge = CvBridge()
        ```
 
     1. Add a call to the CvBridge [cv2_to_imgmsg](https://docs.ros.org/api/cv_bridge/html/python/) method:
 
-       ```python
-       bridge = CvBridge()
+       ```python       
        imgMsg = bridge.cv2_to_imgmsg(img, "bgr8")
        ```
 
@@ -148,7 +148,7 @@ import rospy
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
-
+bridge = CvBridge()
 
 
 def start_node():
@@ -159,16 +159,13 @@ def start_node():
     
 def process_image(msg):
     try:
-       # convert sensor_msgs/Image to OpenCV Image
-        bridge = CvBridge()
-        orig = bridge.imgmsg_to_cv2(msg, "bgr8")
-        
+       # convert sensor_msgs/Image to OpenCV Image        
+        orig = bridge.imgmsg_to_cv2(msg, "bgr8")        
     except Exception as err:
         print err
     # show results
     show_image(orig)
-        
-        
+      
 def show_image(img):
     cv2.imshow('image', img)
     cv2.waitKey(1)
