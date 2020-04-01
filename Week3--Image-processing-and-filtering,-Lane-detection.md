@@ -20,8 +20,8 @@ We are going to create a ROS python package for this tutorial. Inside the `YOUR_
 Create a python module for this package:
 
 ```
-    cd detect_pump
-    mkdir nodes
+cd detect_pump
+mkdir nodes
 ```
     
 
