@@ -119,6 +119,7 @@ from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
 
+bridge = CvBridge()
 
 
 def start_node():
@@ -130,8 +131,7 @@ def start_node():
 def process_image(msg):
     try:
        # convert sensor_msgs/Image to OpenCV Image
-        bridge = CvBridge()
-        orig = bridge.imgmsg_to_cv2(msg, "bgr8")
+       orig = bridge.imgmsg_to_cv2(msg, "bgr8")
         
     except Exception as err:
         print err
