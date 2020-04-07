@@ -4,7 +4,7 @@ In this tutorial, we will develop a lane controller for our robot.
 It is important that we fix a right-handed coordinate system for our robot.  It should be as shown in the following figure with  X-axis in the forward direction, Y-axis to the left and Z-axis to up ([More](https://docs.duckietown.org/DT19/learning_materials/out/duckiebot_modeling.html)). When positive velocity command is given it should move forward and positive rotational velocity should rotate the robot in the anti-clockwise direction (Viewed from top). You can use
 the `teleop_twist_keyboard` package to control your robot by connecting to your robot remotely with your laptop. 
 
-![](https://docs.duckietown.org/DT19/learning_materials/out/assets/data-from-img-mod-kin-f7d13bca.png)(source :Duckiebot Modeling)
+![](https://docs.duckietown.org/DT19/learning_materials/out/assets/data-from-img-mod-kin-f7d13bca.png)(source :[Duckiebot Modeling](https://docs.duckietown.org/DT19/learning_materials/out/duckiebot_modeling.html))
 
 
 ```python
