@@ -27,7 +27,36 @@ We will be using a simple proportional controller to adjust the heading of the r
         angular_vel=0.00
 ```
 
+The forward velocity needs to be controlled according to the desired steering angle. If the required steering angle is high then we need to slow down the robot and if the steering angle is near zero we will move the robot with the desired forward velocity. In the following code, the forward velocity goes to zero if the steering angle is more than 30 degrees.
+
+```python
+vel_reducer=(1-orientation/30.0)      
+    if  vel_reducer < 0.0:
+        vel_mul=0.0        
+    else:
+        vel_mul=vel_reducer 
+
+
+```
+
+Finally, the following function publish the required velocity commands.
+
+```python
+def publishing_vel( forward_vel, angular_vel):
+    vel = Twist()
+    vel.angular.x = 0.0
+    vel.angular.y = 0.0
+    vel.angular.z = angular_vel
+    vel.linear.x = forward_vel
+    vel.linear.y = 0.0
+    vel.linear.z = 0.0
+    vel_pub.publish(vel)     
 
 
 
-The two proportional 
+```
+
+
+
+
+
