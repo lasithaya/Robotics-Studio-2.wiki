@@ -46,7 +46,7 @@ def average_slope_intercept(frame, line_segments):
 
     return lane_lines
 ```
-`make_points()` is a helper function for average_slope_intercept() function which will return the bounded coordinates of the lane lines (from the bottom to the middle of the frame).
+`make_points()` is a helper function for the function above which will return the bounded coordinates of the lane lines (from the bottom to the middle of the frame).
 
 ```python
 def make_points(frame, line):
