@@ -66,6 +66,7 @@ def make_points(frame, line):
 ```
 
 you can use the `display_lines` function we created earlier to display these images. Once implemented you would see a picture like below.
+
 ![](https://miro.medium.com/max/640/1*AiYlWGO-dlUfSZ13pwIMZg.png)
 
 
