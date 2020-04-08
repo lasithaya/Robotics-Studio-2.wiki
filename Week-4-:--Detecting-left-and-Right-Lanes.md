@@ -61,5 +61,5 @@ def make_points(frame, line):
     return [[x1, y1, x2, y2]]
 ```
 
-
+you can use the `display_lines` function we created earlier to display these images
 
