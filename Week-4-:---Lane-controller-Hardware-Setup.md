@@ -7,6 +7,8 @@ package to control your robot by connecting to your robot remotely with your lap
 
 ![](https://docs.duckietown.org/DT19/learning_materials/out/assets/data-from-img-mod-kin-f7d13bca.png)(source :[Duckiebot Modeling](https://docs.duckietown.org/DT19/learning_materials/out/duckiebot_modeling.html))
 
+### Network Setup
+We are going to subscribe to the camera images from the robot and run our lane controller on your laptop. This way it's easy to debug and tune your code. You can follow the instructions provided earlier on how to set up remote connections to the robot.  I would highly recommend using a dedicated wireless router for your laptop and the robot with laptop connected to the router via an ethernet cable. 
 
 ```python
 
