@@ -39,7 +39,7 @@ vel_reducer=(1-orientation/30.0)
 
 ```
 
-Finally, the following function publish the required velocity commands.
+Finally, the following function publishes the required velocity commands.
 
 ```python
 def publishing_vel( forward_vel, angular_vel):
