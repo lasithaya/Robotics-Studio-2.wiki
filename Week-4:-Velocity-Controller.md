@@ -8,5 +8,26 @@ vel_pub=rospy.Publisher('/cmd_vel', Twist, queue_size=1)
 
 ```
 
+We will be using a simple proportional controller to adjust the heading of the robot.  The following code implements the proportional controller to adjust the heading. The two proportional controller values `kp_two_lines` and `kp_single_line` are the two parameters you need to adjust if your robot is failing to move within lanes
 
-We will be using a proportional controller 
+```python
+# proportional controller values 
+    kp_two_lines = -0.015
+    kp_single_line= 0.005  
+    
+    if num_lane==2:
+        forward_vel=0.1*vel_mul
+        angular_vel= kp_two_line*float(orientation)
+        
+    elif num_lane==1:
+        forward_vel=0.02 * vel_mul
+        angular_vel=kp_single_line*float(orientation)
+    else  :
+        forward_vel=0.00
+        angular_vel=0.00
+```
+
+
+
+
+The two proportional 
