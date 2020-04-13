@@ -30,7 +30,7 @@ We will be using a simple proportional controller to adjust the heading of the r
 The forward velocity needs to be controlled according to the desired steering angle. If the required steering angle is high then we need to slow down the robot and if the steering angle is near zero we will move the robot with the desired forward velocity. In the following code, the forward velocity goes to zero if the steering angle is more than 30 degrees.
 
 ```python
-vel_reducer=(1-orientation/30.0)      
+vel_reducer=(1-abs(orientation)/30.0)      
     if  vel_reducer < 0.0:
         vel_mul=0.0        
     else:
