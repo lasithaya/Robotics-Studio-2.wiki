@@ -53,7 +53,7 @@ def process_image(msg):
     
 def lane_controller(orientation,num_lane):
     
-    vel_reducer=(1-orientation/30.0)      
+    vel_reducer=(1-abs(orientation)/30.0)      
     if  vel_reducer < 0.0:
         vel_mul=0.0        
     else:
