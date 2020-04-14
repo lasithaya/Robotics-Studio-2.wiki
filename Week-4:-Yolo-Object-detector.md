@@ -89,70 +89,31 @@ This means that you need to check the compute capability (version) of your GPU. 
 You need to download the pre-trained weights and the config files for different machine learning modules and place them inside the `catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/` folder. 
 There are many pre-trained weights from different data sets at [here](https://pjreddie.com/darknet/yolo/).
 In order to use these diffrent networtks you need to provide your weights and your cfg file inside the directories:
-
+```bash
     catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/
     catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/cfg/
-
+```
 You can use the following `wget` command to download weights and cfg files
 
+```bash
 cd catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/
     wget http://pjreddie.com/media/files/yolov2.weights
     wget http://pjreddie.com/media/files/yolov2-tiny.weights
-
+```
 In addition, you need to create your config file(yaml)for ROS where you define the names of the detection objects. You need to include it inside:
-
+```
     catkin_workspace/src/darknet_ros/darknet_ros/config/
-
+```
 This config file defines the location of the model weights and the config file as well as the object label. Open any ``yaml` available on this folder and see how they have configured. Each object detector model should have its own config file.
 
 Then in the launch file you have to point to your new config file in the line:
 
+```bash
     <rosparam command="load" ns="darknet_ros" file="$(find darknet_ros)/config/your_config_file.yaml"/>
+```
 Open diffrent launch files in the 'launch' folder and see how they have been configured 
 
 
-### Download weights
-
-The yolo-voc.weights and tiny-yolo-voc.weights are downloaded automatically in the CMakeLists.txt file. If you need to download them again, go into the weights folder and download the two pre-trained weights from the COCO data set:
-
-    cd catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/
-    wget http://pjreddie.com/media/files/yolov2.weights
-    wget http://pjreddie.com/media/files/yolov2-tiny.weights
-
-And weights from the VOC data set can be found here:
-
-    wget http://pjreddie.com/media/files/yolov2-voc.weights
-    wget http://pjreddie.com/media/files/yolov2-tiny-voc.weights
-
-And the pre-trained weight from YOLO v3 can be found here:
-
-    wget http://pjreddie.com/media/files/yolov3-tiny.weights
-    wget http://pjreddie.com/media/files/yolov3.weights
-
-There are more pre-trained weights from different data sets reported [here](https://pjreddie.com/darknet/yolo/).
-
-### Use your own detection objects
-
-In order to use your own detection objects you need to provide your weights and your cfg file inside the directories:
-
-    catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/
-    catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/cfg/
-
-In addition, you need to create your config file for ROS where you define the names of the detection objects. You need to include it inside:
-
-    catkin_workspace/src/darknet_ros/darknet_ros/config/
-
-Then in the launch file you have to point to your new config file in the line:
-
-    <rosparam command="load" ns="darknet_ros" file="$(find darknet_ros)/config/your_config_file.yaml"/>
-
-### Unit Tests
-
-Run the unit tests using the [Catkin Command Line Tools](http://catkin-tools.readthedocs.io/en/latest/index.html#)
-
-    catkin build darknet_ros --no-deps --verbose --catkin-make-args run_tests
-
-You will see the image above popping up.
 
 ## Basic Usage
 
