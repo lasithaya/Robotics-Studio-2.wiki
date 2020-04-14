@@ -119,6 +119,11 @@ Open diffrent launch files in the 'launch' folder and see how they have been con
 
 In order to get YOLO ROS: Real-Time Object Detection for ROS to run with your robot, you will need to adapt a few parameters. It is the easiest if duplicate and adapt all the parameter files that you need to change from the `darknet_ros` package. These are specifically the parameter files in `config` and the launch file from the `launch` folder.
 
+
+```bash
+rosrun my_image_publisher image_publisher.py ~/catkin_ws/src/danet_ros/images/people.jpg
+
+```
 ## Nodes
 
 ### Node: darknet_ros
