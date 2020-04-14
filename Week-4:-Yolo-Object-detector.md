@@ -2,7 +2,9 @@
 
 ## Overview
 
-This is a ROS package developed for object detection in camera images. You only look once (YOLO) is a state-of-the-art, real-time object detection system. In the following ROS package you are able to use YOLO (V3) on GPU and CPU. The pre-trained model of the convolutional neural network is able to detect pre-trained classes including the data set from VOC and COCO, or you can also create a network with your own detection objects. For more information about YOLO, Darknet, available training data and training YOLO see the following link: [YOLO: Real-Time Object Detection](http://pjreddie.com/darknet/yolo/).
+We are going to use YOLO object detector in this tutorial with ROS. 
+
+Its  ROS package developed for object detection in camera images. You only look once (YOLO) is a state-of-the-art, real-time object detection system. In the following ROS package you are able to use YOLO (V3) on GPU and CPU. The pre-trained model of the convolutional neural network is able to detect pre-trained classes including the data set from VOC and COCO, or you can also create a network with your own detection objects. For more information about YOLO, Darknet, available training data and training YOLO see the following link: [YOLO: Real-Time Object Detection](http://pjreddie.com/darknet/yolo/).
 
 The YOLO packages have been tested under ROS Melodic and Ubuntu 18.04. This is research code, expect that it changes often and any fitness for a particular purpose is disclaimed.
 
@@ -52,7 +54,7 @@ URL: https://github.com/leggedrobotics/darknet_ros, 2018.
 
 ### Dependencies
 
-This software is built on the Robotic Operating System ([ROS]), which needs to be [installed](http://wiki.ros.org) first. Additionally, YOLO for ROS depends on following software:
+This software is built on the Robotic Operating System ([ROS]), which needs to be [installed](http://wiki.ros.org) first. Additionally, YOLO for ROS depends on following software. Your ROS version should have already have these dependencies already installed
 
 - [OpenCV](http://opencv.org/) (computer vision library),
 - [boost](http://www.boost.org/) (c++ library),
@@ -61,7 +63,7 @@ This software is built on the Robotic Operating System ([ROS]), which needs to b
 
 [![Build Status](https://ci.leggedrobotics.com/buildStatus/icon?job=github_leggedrobotics/darknet_ros/master)](https://ci.leggedrobotics.com/job/github_leggedrobotics/job/darknet_ros/job/master/)
 
-In order to install darknet_ros, clone the latest version using SSH (see [how to set up an SSH key](https://confluence.atlassian.com/bitbucket/set-up-an-ssh-key-728138079.html)) from this repository into your catkin workspace and compile the package using ROS.
+In order to install darknet_ros, clone this forked version of the original ROS package using SSH (see [how to set up an SSH key](https://confluence.atlassian.com/bitbucket/set-up-an-ssh-key-728138079.html)) from this repository into your catkin workspace and compile the package using ROS. It already has pre-trained Yolo network weights so you can use them straight away.  
 
     cd catkin_workspace/src
     git clone --recursive git@github.com:leggedrobotics/darknet_ros.git
@@ -82,6 +84,35 @@ Darknet on the CPU is fast (approximately 1.5 seconds on an Intel Core i7-6700HQ
 This means that you need to check the compute capability (version) of your GPU. You can find a list of supported GPUs in CUDA here: [CUDA - WIKIPEDIA](https://en.wikipedia.org/wiki/CUDA#Supported_GPUs). Simply find the compute capability of your GPU and add it into darknet_ros/CMakeLists.txt. Simply add a similar line like
 
     -O3 -gencode arch=compute_62,code=sm_62
+
+
+
+### How to use different pre-trained networks for object detection
+
+You need to download the pre-trained weights and the config files for different machine learning modules and place them inside the `catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/` folder. 
+There are many pre-trained weights from different data sets at [here](https://pjreddie.com/darknet/yolo/).
+In order to use these diffrent networtks you need to provide your weights and your cfg file inside the directories:
+
+    catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/
+    catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/cfg/
+
+You can use the following `wget` command to download weights and cfg files
+
+cd catkin_workspace/src/darknet_ros/darknet_ros/yolo_network_config/weights/
+    wget http://pjreddie.com/media/files/yolov2.weights
+    wget http://pjreddie.com/media/files/yolov2-tiny.weights
+
+In addition, you need to create your config file(yaml)for ROS where you define the names of the detection objects. You need to include it inside:
+
+    catkin_workspace/src/darknet_ros/darknet_ros/config/
+
+This config file defines the location of the model weights and the config file as well as the object label. Open any ``yaml` available on this folder and see how they have configured. Each object detector model should have its own config file.
+
+Then in the launch file you have to point to your new config file in the line:
+
+    <rosparam command="load" ns="darknet_ros" file="$(find darknet_ros)/config/your_config_file.yaml"/>
+Open diffrent launch files in the 'launch' folder and see how they have been configured 
+
 
 ### Download weights
 
