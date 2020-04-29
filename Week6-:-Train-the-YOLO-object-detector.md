@@ -1,4 +1,4 @@
-# Exercise: Train an object detector {#exercise-object-detector status=ready}
+#  Train an object detector 
 
 ## Skills learned
 
