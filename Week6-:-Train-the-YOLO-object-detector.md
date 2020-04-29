@@ -59,7 +59,7 @@ https://github.com/tzutalin/labelImg
 
 **Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
 
-create a textile with the following names and add them as an input to the labelImg class name file 
+create a textile with the following names and add them as an input to the labelImg class name file. Add more classes to the bottom if you have more classes.
 ```bash
 bot
 duckie
