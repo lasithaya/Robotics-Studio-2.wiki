@@ -24,7 +24,7 @@ We hope to make it easier for anyone to train a Duckietown object detection syst
 
 Clone the Github repository forked from YOLO's repository:
 
-     $ git clone https://github.com/marquezo/darknet
+     $ git clone https://github.com/lasithaya/darknet.git
 
 This repository contains the YOLO files, a dataset that we created and tools to train an object detection system.
 
