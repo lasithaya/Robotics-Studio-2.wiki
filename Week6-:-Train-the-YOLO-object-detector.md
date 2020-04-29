@@ -139,15 +139,4 @@ Lastly, there is the `architecture_file`, which specifies the number of convolut
 For the training steps, refer to the following [Google Colab](https://drive.google.com/open?id=17pV9CtC8MFi38z1gz8CqE0gD6DthDNMV), which you can copy and modify. This Colab starts by cloning the same repository as above.
 
 ### Testing
-
-Once we have trained weights, we can run inference on an image, as follows:
-
-    laptop $ /darknet detector test ![data_file] ![architecture_file] ![weights_file] ![input_image] -thresh ![threshold]
-
-The `weights_file` is the result of our training. The `threshold` parameter allows us to tell the predictor to only output bounding boxes when it is highly confident of its predictions. Here is an example of the bounding boxes predicted using a threshold of 0.7.
-
-<img style="width:30em" src="yolo_sample.jpg"/>
-
-We can also run inference on a video file, for example a video from the Duckietown logs. However, it needs to be run from a machine with a GPU; otherwise, the frame-per-second rate will be too low.
-
-    laptop $ ./darknet detector demo ![data_file] ![architecture_file] ![weights_file] ![input_video]
+Once trained you can download the weight files from your google drive and run the YOLO ROS node that we learned in last week to test the object detector's performances
