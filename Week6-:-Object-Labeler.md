@@ -10,6 +10,8 @@ More information about the installation can be found here. Depending on your pyt
 
 https://github.com/tzutalin/labelImg
 
+**Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
+
 You can see a video here
 [Video](https://www.youtube.com/watch?v=p0nR2YsCY_U&feature=youtu.be)
 
