@@ -113,6 +113,7 @@ To start the training, we need to call: We will run this in google colab not on 
 The `data_file` is important as this specifies the data to use while training. Our file in the above repository has the following lines and it follows the YOLO convention:
 
 ```
+classes= 4
 train  = duckiestuff/train.txt
 valid  = duckiestuff/valid.txt
 names = data/duckie-multi.names
