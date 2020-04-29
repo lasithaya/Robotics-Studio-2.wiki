@@ -24,7 +24,7 @@ We hope to make it easier for anyone to train a Duckietown object detection syst
 
 Clone the Github repository forked from YOLO's repository:
 
-    laptop $ git clone https://github.com/marquezo/darknet
+     $ git clone https://github.com/marquezo/darknet
 
 This repository contains the YOLO files, a dataset that we created and tools to train an object detection system.
 
@@ -33,7 +33,7 @@ We include a small dataset of 420 images `data_4_classes.tar.gz` and provide too
 
 First, if you are using the Duckietown logs, you will see that many of the images are blurry. Some of them are too blurry for anything useful to be learned. The script `detect_blurry_img.py` uses a Laplacien filter to determine if an image is blurry.
 
-    laptop $ python detect_blurry_img.py ![input_folder] ![blurry_folder] ![non_blurry_folder] ![threshold]
+     $ python detect_blurry_img.py ![input_folder] ![blurry_folder] ![non_blurry_folder] ![threshold]
 
 The arguments are:
 
@@ -59,6 +59,20 @@ https://github.com/tzutalin/labelImg
 
 **Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
 
+create a textile with the following names and add them as an input to the labelImg class name file 
+```bash
+bot
+duckie
+stop_sign
+road_sign
+```
+
+Run the labelImg as follows. `PRE-DEFINED CLASS FILE` is the file created above
+
+```bash
+python labelImg.py [IMAGE_PATH] [PRE-DEFINED CLASS FILE]
+```
+
 You can see a video here
 [Video](https://www.youtube.com/watch?v=p0nR2YsCY_U&feature=youtu.be)
 
@@ -69,7 +83,7 @@ You can see a video here
 ### Preparing the dataset
 To proceed, you need to have a directory with two sub-directories `frames` and `labels`, the first containing the images and the other containing the corresponding labels. From there we want to create directories that we will use to train YOLO. We provide a script named `create_datasets.py` that creates the required directories:
 
-    laptop $ python create_datasets.py ![raw_data_folder] ![data_folder] ![percentage_training]
+    $ python create_datasets.py ![raw_data_folder] ![data_folder] ![percentage_training]
 
 The arguments are:
 
