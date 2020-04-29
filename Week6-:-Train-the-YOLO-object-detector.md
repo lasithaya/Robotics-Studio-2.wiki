@@ -150,7 +150,7 @@ Lastly, there is the `architecture_file`, which specifies the number of convolut
 
 ### Training
 
-For the training steps, refer to the following [Google Colab](https://drive.google.com/open?id=17pV9CtC8MFi38z1gz8CqE0gD6DthDNMV), which you can copy and modify. This Colab starts by cloning the same repository as above.
+For the training steps, refer to the following [Google Colab](https://drive.google.com/open?id=17pV9CtC8MFi38z1gz8CqE0gD6DthDNMV), which you can copy and modify. This Colab starts by cloning the same repository as above. Change this to your repository
 
 ### Testing
 Once trained you can download the weight files from your google drive and run the YOLO ROS node that we learned in last week to test the object detector's performances
