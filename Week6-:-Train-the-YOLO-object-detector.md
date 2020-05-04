@@ -92,10 +92,10 @@ The arguments are:
 * `percentage_training`: how much of the data to use for training, between 80 and 90. The validation set and the test set will contain the rest of the examples, equally divided.
 
 After execution, you need to create two other files that will be required during training
-
-    laptop $ ls ![data_folder]/trainset/*.jpg > ![data_folder]/train.txt
-    laptop $ ls ![data_folder]/validset/*.jpg > ![data_folder]/valid.txt
-
+```bash
+     $ ls ![data_folder]/trainset/*.jpg > ![data_folder]/train.txt
+     $ ls ![data_folder]/validset/*.jpg > ![data_folder]/valid.txt
+```
 We provide a sample bash script that performs all the steps to prepare the data. It is called `prepdata`.
 
 
