@@ -110,7 +110,7 @@ To start the training, we need to call: We will run this in google colab not on 
 
     laptop $ ./darknet detector train ![data_file] ![architecture_file] ![pretrained_weights]
 
-The `data_file` is important as this specifies the data to use while training. Our file in the above repository has the following lines and it follows the YOLO convention:
+The `data_file` is important as this specifies the data to use while training. you can save the data file in the ``darknet/cfg`` folder.  Our file, ``duckie-multi.data`` in the above repository has the following lines and it follows the YOLO convention:
 
 ```
 classes= 4
