@@ -106,7 +106,7 @@ Now that the datasets have been created, we need to create the YOLO configuratio
 * File specifying where the training/validation sets are as well as where to save the weights during training (`data_file`)
 * File specifying the neural network architecture to use (`architecture_file`)
 
-To start the training, we need to call: We will run this in google colab not on your laptop
+To start the training, we need to call: ( **We will run this in google colab not on your laptop**)
 
     laptop $ ./darknet detector train ![data_file] ![architecture_file] ![pretrained_weights]
 
