@@ -119,7 +119,7 @@ valid  = duckiestuff/valid.txt
 names = data/duckie-multi.names
 backup = duckie_backup
 ```
-
+ The file reference `backup` defines the folder that weight files are saved. In this example, `duckie_backup` is that folder.
 You can look at the repository to get an idea of what the files `train.txt` and `valid.txt` look like: lists of image paths. The file referenced by `names` is the `classname_file`, which in our case looks like the following since we are training on 4 classes:
 ```
 bot
