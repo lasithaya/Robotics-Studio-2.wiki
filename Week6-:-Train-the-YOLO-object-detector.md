@@ -79,7 +79,7 @@ You can see a video here
 [Video](https://www.youtube.com/watch?v=p0nR2YsCY_U&feature=youtu.be)
 
 
-![](https://raw.githubusercontent.com/tzutalin/labelImg/master/demo/demo3.jpg)
+![](https://github.com/lasithaya/Robotics-Studio-2/blob/master/labelimg.jpg)
 
 
 ### Preparing the dataset
