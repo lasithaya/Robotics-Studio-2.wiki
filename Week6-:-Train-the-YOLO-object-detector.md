@@ -75,8 +75,8 @@ Go to the labelImg folder and run the labelImg as follows. `PRE-DEFINED CLASS FI
 python labelImg.py [IMAGE_PATH] [PRE-DEFINED CLASS FILE]
 ```
 
-You can see a video here
-[Video](https://www.youtube.com/watch?v=p0nR2YsCY_U&feature=youtu.be)
+You can see a video below. That shows how to use the labeling software
+[Video](https://www.youtube.com/watch?v=_FC6mr7k694)
 
 
 ![](https://github.com/lasithaya/Robotics-Studio-2/blob/master/labelimg.jpg)
