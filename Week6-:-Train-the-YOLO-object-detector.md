@@ -57,7 +57,8 @@ More information about the installation can be found in the following link. Depe
 
 https://github.com/tzutalin/labelImg
 ```diff
-- **Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
+- **Remember to select the YOLO from the menu.
+Otherwise, labels would not save in the correct format**.
 ```
 create a textile with the following names and add them as an input to the labelImg class name file (`PRE-DEFINED CLASS FILE`). Add more classes to the bottom if you have more classes.
 ```bash
