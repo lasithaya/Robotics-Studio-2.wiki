@@ -76,7 +76,8 @@ python labelImg.py [IMAGE_PATH] [PRE-DEFINED CLASS FILE]
 ```
 
 You can see a video below. That shows how to use the labeling software
-[Video](https://www.youtube.com/watch?v=_FC6mr7k694)
+
+[Click here for Video](https://www.youtube.com/watch?v=_FC6mr7k694)
 
 
 ![](https://github.com/lasithaya/Robotics-Studio-2/blob/master/labelimg.jpg)
