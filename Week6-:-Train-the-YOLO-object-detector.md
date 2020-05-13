@@ -56,10 +56,7 @@ git clone https://github.com/tzutalin/labelImg.git
 More information about the installation can be found in the following link. Depending on your python version install correct dependencies. 
 
 https://github.com/tzutalin/labelImg
-```diff
-- **Remember to select the YOLO from the menu when you start labeling. The default is Pascal/VOC.
--Otherwise, labels would not save in the correct format**.
-```
+
 create a textile with the following names and add them as an input to the labelImg class name file (`PRE-DEFINED CLASS FILE`). Add more classes to the bottom if you have more classes.
 ```bash
 bot
@@ -69,6 +66,10 @@ road_sign
 ```
 
 Go to the labelImg folder and run the labelImg as follows. `PRE-DEFINED CLASS FILE` is the file that you created above.IMAGE_PATH is the folder where you have all the images that you want to label.
+```diff
+- **Remember to select the YOLO from the menu when you start labeling. The default is Pascal/VOC.
+-Otherwise, labels would not save in the correct format**.
+```
 
 ```bash
 python labelImg.py [IMAGE_PATH] [PRE-DEFINED CLASS FILE]
