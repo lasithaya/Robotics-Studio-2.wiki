@@ -53,13 +53,13 @@ We will be using the Label Img tool to label the data. Clone this repository and
 git clone https://github.com/tzutalin/labelImg.git
 
 ``` 
-More information about the installation can be found here. Depending on your python version install correct dependencies. 
+More information about the installation can be found in the following link. Depending on your python version install correct dependencies. 
 
 https://github.com/tzutalin/labelImg
 
 **Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
 
-create a textile with the following names and add them as an input to the labelImg class name file. Add more classes to the bottom if you have more classes.
+create a textile with the following names and add them as an input to the labelImg class name file (`PRE-DEFINED CLASS FILE`). Add more classes to the bottom if you have more classes.
 ```bash
 bot
 duckie
@@ -67,7 +67,7 @@ stop_sign
 road_sign
 ```
 
-Run the labelImg as follows. `PRE-DEFINED CLASS FILE` is the file created above
+Run the labelImg as follows. `PRE-DEFINED CLASS FILE` is the file created above.IMAGE_PATH is the folder where you have all the images that you want to label.
 
 ```bash
 python labelImg.py [IMAGE_PATH] [PRE-DEFINED CLASS FILE]
