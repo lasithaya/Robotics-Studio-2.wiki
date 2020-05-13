@@ -56,9 +56,9 @@ git clone https://github.com/tzutalin/labelImg.git
 More information about the installation can be found in the following link. Depending on your python version install correct dependencies. 
 
 https://github.com/tzutalin/labelImg
-
-**Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
-
+```diff
+-**Remember to select the YOLO from the menu. Otherwise, labels would not save in the correct format**.
+```
 create a textile with the following names and add them as an input to the labelImg class name file (`PRE-DEFINED CLASS FILE`). Add more classes to the bottom if you have more classes.
 ```bash
 bot
@@ -81,7 +81,7 @@ You can see a video here
 
 
 ### Preparing the dataset
-To proceed, you need to have a directory with two sub-directories `frames` and `labels`, the first containing the images and the other containing the corresponding labels. From there we want to create directories that we will use to train YOLO. We provide a script named `create_datasets.py` that creates the required directories:
+To proceed, you need to have a directory with two sub-directories `frames` and `labels`, the first containing the images and the other containing the corresponding labels which you created by using the labelImg software above. From there we want to create directories that we will use to train YOLO. We provide a script named `create_datasets.py` that creates the required directories:
 
     $ python create_datasets.py ![raw_data_folder] ![data_folder] ![percentage_training]
 
