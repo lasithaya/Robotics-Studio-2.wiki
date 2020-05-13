@@ -109,9 +109,9 @@ Now that the datasets have been created, we need to create the YOLO configuratio
 * File specifying where the training/validation sets are as well as where to save the weights during training (`data_file`)
 * File specifying the neural network architecture to use (`architecture_file`)
 
-To start the training, we need to call: ( **We will run this in google colab not on your laptop**)
+To start the training, we need to call: ( **We will run this in google colab not on your laptop.See the  training section below**)
 
-    laptop $ ./darknet detector train ![data_file] ![architecture_file] ![pretrained_weights]
+   $ ./darknet detector train ![data_file] ![architecture_file] ![pretrained_weights]
 
 The `data_file` is important as this specifies the data to use while training. you can save the data file in the ``darknet/cfg`` folder.  Our file, ``duckie-multi.data`` in the above repository has the following lines and it follows the YOLO convention:
 
