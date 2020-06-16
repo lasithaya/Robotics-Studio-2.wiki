@@ -3,7 +3,7 @@ This is the main tutorial page
 
 ##### Table of Contents  
 [Headers](week3:---image-subscriber) 
-[a relative link](another-page.md) 
+[a relative link](Week-4:-Velocity-Controller) 
 [Emphasis](#emphasis)  
 ...snip...    
 <a name="headers"/>
