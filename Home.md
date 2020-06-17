@@ -3,6 +3,7 @@ This is the main tutorial page
 
 ## Table of Contents 
 ### Week3
+#### Lane filtering tutorials
 [[Week3--Image-Publisher]]     
 [[Week3--Image-Publisher]]    
 [[Week3:---Image-Subscriber]]     
@@ -13,6 +14,8 @@ This is the main tutorial page
 [[Week3-:--Hough-Line-Detector]]      
 
 ### Week 4
+#### Lane controller tutorials
+
 [[Week-4-:---Lane-controller-Hardware-Setup]]     
 [[Week-4:-Compressed-Image-subscriber]]    
 [[Week-4-:--Detecting-left-and-Right-Lanes]]    
