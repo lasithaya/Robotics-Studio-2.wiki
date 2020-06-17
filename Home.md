@@ -21,4 +21,12 @@ This is the main tutorial page
 [[Week-4-:--Detecting-left-and-Right-Lanes]]    
 [[Week-4:--Lane-Heading-Estimate]]    
 [[Week-4:-Velocity-Controller]]    
-[[Week-4:-Complete-Lane-Following-Code]]    
+[[Week-4:-Complete-Lane-Following-Code]] 
+   
+### Week 5
+#### YOLO Object detector
+[[Week-5:-Yolo-Object-detector]]
+
+### Week 6
+####  Trian YOLO Object detector on custom datasets
+[[Week6-:-Train-the-YOLO-object-detector]]
