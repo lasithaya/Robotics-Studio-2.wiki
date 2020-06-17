@@ -8,8 +8,8 @@ This is the main tutorial page
 [[Week3:---Image-Subscriber]]     
 [[Week3:--HSV-Filter]]     
 [[Week3---Lane-color-filter]]    
-[[Week3-:--Edge-filter]] 
-[[Week3:-ROI-Filter]]     
+[[Week3-:--Edge-filter]]      
+[[Week3:-ROI-Filter]]          
 [[Week3-:--Hough-Line-Detector]]      
 
 https://github.com/lasithaya/Robotics-Studio-2/wiki/Week3--Image-Publisher
