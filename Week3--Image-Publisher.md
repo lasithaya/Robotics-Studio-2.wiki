@@ -2,11 +2,11 @@ We will be using OpenCV image processing libraries for lane detection in this tu
 
 ### 1. Install OpenCV in ROS
 
-The following packages are required to be installed to complete this tutorial. Install them according to your  ROS version. The example below is for ROS Kinetic.
+The following packages are required to be installed to complete this tutorial. Install them according to your  ROS version. The example below is for ROS Melodic.
 
-`sudo apt-get install ros-kinetic-cv-bridge`
+`sudo apt-get install ros-melodic-cv-bridge`
  
-`sudo apt-get install ros-kinetic-image-view`
+`sudo apt-get install ros-melodic-image-view`
 
 ### 2. Create a  ROS Package
 We are going to create a ROS python package for this tutorial. Inside the `YOUR_CATKIN_WS/src` create the following package with associated dependencies.
