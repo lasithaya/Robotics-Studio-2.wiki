@@ -108,7 +108,7 @@ The next node will subscribe to the `image` topic and display it in a window usi
           show_image(orig)
           ```
 
-    1. Run the node and see the received image displayed.
+    1. Run the node and see the received image displayed. Make sure image publisher is still running from the previous example
     
 
 ### Complete code
