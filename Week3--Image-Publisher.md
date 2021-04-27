@@ -28,7 +28,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
 
  * Note: ROS already contains an `image_publisher` package/node that performs this function, but we will duplicate it here to learn about ROS Publishers in Python.
 
-1. Create a new python script for our image-publisher node (`nodes/example1_image_publisher.py`).  Fill in the following template for a skeleton ROS python node:
+1. Create a new python script for our image-publisher node (`nodes/example1_image_publisher.py`).  Fill in the following template for a skeleton of a ROS python node:
 
     ```python
     #!/usr/bin/env python
@@ -61,7 +61,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
 
     * You should see the "node started" message
 
- 1. Read the image file to publish, using the filename provided on the command line
+ 1. Now let's add the following code to read  the image file to publish, using the filename provided on the command line
 
     1. Import the `sys` and `cv2` (OpenCV) modules:
 
