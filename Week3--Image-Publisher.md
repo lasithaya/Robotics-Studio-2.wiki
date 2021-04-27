@@ -63,14 +63,14 @@ The first node will read in an image from a file and publish it as a ROS [Image]
 
  1. Now let's add the following code to read  the image file to publish, using the filename provided on the command line
 
-    1. Import the `sys` and `cv2` (OpenCV) modules:
+    1.  To Import the `sys` and `cv2` (OpenCV) modules add the following codes to the top of the file
 
        ```python
        import sys
        import cv2
        ```
 
-    1. Pass the command-line argument into the `start_node` function:
+    1. To pass the command-line argument into the `start_node` function add the following code to the bottom of the function
 
        ```python
        def start_node(filename):
