@@ -90,7 +90,7 @@ The first node will read in an image from a file and publish it as a ROS [Image]
     1. Run the node, with the specified image file:
 
        ```bash
-       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpeg
+       rosrun my_cv_tutorial example1_image_publisher.py ~/road.jpg
        ```
        * You should see the image displayed
        * Comment out the `imshow`/`waitKey` lines, as we won't need those any more
